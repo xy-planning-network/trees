@@ -301,6 +301,35 @@
   .xy-range-cal-trigger[data-today][data-highlighted-end]::before {
     @apply bg-white;
   }
+
+  /**
+  * Inline Markdown
+  *
+  * NOTE(spk): Inline Markdown as limited markdown support
+  * and does not currently need to cover headings or other rich content.
+  */
+  .inline-markdown {
+    @apply prose;
+    --inline-markdown-gap: 0.75em; /* 12px @ 16px font */
+  }
+
+  .inline-markdown-sm {
+    @apply prose prose-sm;
+    --inline-markdown-gap: 0.5714285714em; /* 8px @ 14px font */
+  }
+
+  .inline-markdown-lg {
+    @apply prose prose-lg;
+    --inline-markdown-gap: 0.8888888889em; /* 16px @ 18px font */
+  }
+
+  :is(.inline-markdown, .inline-markdown-sm, .inline-markdown-lg) > p {
+    margin-block: 0;
+  }
+
+  :is(.inline-markdown, .inline-markdown-sm, .inline-markdown-lg) > p + p {
+    margin-block-start: var(--inline-markdown-gap);
+  }
 }
 
 @layer utilities {
