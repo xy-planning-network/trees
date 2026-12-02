@@ -42,7 +42,7 @@ const descriptionNodes = useInlineMarkdown(() => props.description, {
       <h3 v-if="title" class="text-base font-semibold leading-8 text-gray-800">
         {{ title }}
       </h3>
-      <div v-if="description" class="mt-1 text-sm leading-6 text-gray-600">
+      <div v-if="description" class="mt-1 inline-markdown-sm text-gray-600">
         <component :is="descriptionNodes" />
       </div>
     </div>
