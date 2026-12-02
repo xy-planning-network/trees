@@ -314,12 +314,12 @@
   }
 
   .inline-markdown-sm {
-    @apply prose prose-sm;
+    @apply prose prose-sm max-w-none;
     --inline-markdown-gap: 0.5714285714em; /* 8px @ 14px font */
   }
 
   .inline-markdown-lg {
-    @apply prose prose-lg;
+    @apply prose prose-lg max-w-none;
     --inline-markdown-gap: 0.8888888889em; /* 16px @ 18px font */
   }
 
