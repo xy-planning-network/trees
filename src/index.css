@@ -309,7 +309,7 @@
   * and does not currently need to cover headings or other rich content.
   */
   .inline-markdown {
-    @apply prose;
+    @apply prose max-w-none;
     --inline-markdown-gap: 0.75em; /* 12px @ 16px font */
   }
 
