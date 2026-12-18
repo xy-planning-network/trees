@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import { useAppFlasher } from "@/composables"
-import { SortDir, DetailListAPI } from "@/composables/list"
+import type { SortDir, DetailListAPI } from "@/composables/list"
 import BaseAPI from "../../api/base"
 import DateFilter from "../layout/DateFilter.vue"
 import Paginator from "../navigation/Paginator.vue"
+import type { DateSearchProp } from "@/composables/date"
+import { useDateSearch } from "@/composables/useDateSearch"
 
 const props = withDefaults(
   defineProps<{
@@ -26,9 +28,9 @@ const props = withDefaults(
     defaultSortDir?: SortDir
 
     /**
-     * disableDate turns off the date-range filter input.
+     * dateSearch configures the date-range filter namespace and options.
      */
-    disableDate?: boolean
+    dateSearch?: DateSearchProp
 
     /**
      * disableNavigation hides navigation components from displaying.
@@ -49,17 +51,15 @@ const props = withDefaults(
   {
     borderless: false,
     disableNavigation: false,
-    disableDate: false,
+    dateSearch: undefined,
     defaultSort: "created_at",
     defaultSortDir: "desc",
     perPage: 10,
   }
 )
 
-const dateRange = ref<{ minDate: number; maxDate: number }>({
-  minDate: 0,
-  maxDate: 0,
-})
+const { dateParams, datePickerProps, dateRange, dateSearchConfigured } =
+  useDateSearch(() => props.dateSearch)
 
 const items = ref<any[]>([])
 
@@ -75,8 +75,7 @@ const sortDir = ref(props.defaultSortDir)
 
 const loadAndRender = (): void => {
   const params: Record<string, unknown> = {
-    maxDate: dateRange.value.maxDate || null,
-    minDate: dateRange.value.minDate || null,
+    ...dateParams.value,
     page: pagination.value.page,
     perPage: pagination.value.perPage,
     q: "",
@@ -104,10 +103,6 @@ const hasContent = computed((): boolean => {
   return items.value.length ? true : false
 })
 
-const filtersAreConfigured = computed(() => {
-  return !props.disableDate
-})
-
 const showPaginator = computed(() => {
   return !props.disableNavigation && hasContent
 })
@@ -130,11 +125,12 @@ defineExpose(publicMethods)
 loadAndRender()
 </script>
 <template>
-  <div :class="{ 'mt-4 space-y-2': filtersAreConfigured }">
-    <div v-if="!disableDate">
+  <div :class="{ 'mt-4 space-y-2': dateSearchConfigured }">
+    <div v-if="dateSearchConfigured">
       <DateFilter
         :date-range="dateRange"
         :sort-dir="sortDir"
+        :date-search-props="datePickerProps"
         @sort-dir-changed="sortDir = $event"
         @date-range-changed="dateRange = $event"
       />

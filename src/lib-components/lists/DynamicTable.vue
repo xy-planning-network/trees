@@ -16,7 +16,8 @@ import type {
 } from "@/composables/table"
 import { useAppFlasher } from "@/composables/useFlashes"
 import { TrailsRespPaged } from "@/api/client"
-import { DateRange, DateRangeProps } from "@/composables/date"
+import type { DateRange } from "@/composables/date"
+import { useDateSearch } from "@/composables/useDateSearch"
 import { useTable } from "@/composables/useTable"
 import { useBulkActions } from "@/composables/useBulkActions"
 
@@ -39,8 +40,7 @@ defineEmits<{
 
 const loadAndRender = (): void => {
   const params = {
-    minDate: dateRange.value.minDate || null,
-    maxDate: dateRange.value.maxDate || null,
+    ...dateParams.value,
     page: pagination.value.page,
     perPage: pagination.value.perPage,
     sort: currentSort.value,
@@ -76,11 +76,10 @@ const reloadTable = (): void => {
 }
 
 const setDateRange = (): void => {
-  if (dateSearchProps.value.maxRange) {
+  const dateSearch = dateSearchProps.value
+  if (dateSearch?.maxRange) {
     const daysAgo = new Date()
-    const minDate = daysAgo.setDate(
-      daysAgo.getDate() - dateSearchProps.value.maxRange
-    )
+    const minDate = daysAgo.setDate(daysAgo.getDate() - dateSearch.maxRange)
     const maxDate = new Date()
     dateRange.value = {
       minDate: Math.floor(minDate / 1000),
@@ -99,10 +98,13 @@ const currentSortDirection = ref(
     ? props.tableOptions.defaultSortDirection
     : "desc"
 )
-const dateRange = ref({
-  minDate: 0,
-  maxDate: 0,
-})
+const {
+  dateParams,
+  datePickerProps,
+  dateRange,
+  dateSearchConfigured,
+  dateSearchProps,
+} = useDateSearch(() => props.tableOptions.dateSearch)
 
 const pagination = ref({
   page: 1,
@@ -130,12 +132,6 @@ const handleSort = (selectedSort: string): void => {
 
   loadAndRender()
 }
-
-const dateSearchProps = computed((): DateRangeProps => {
-  if (typeof props.tableOptions.dateSearch === "object")
-    return props.tableOptions.dateSearch
-  return {}
-})
 
 const hasContent = computed((): boolean => {
   return rows.value.length ? true : false
@@ -193,7 +189,7 @@ loadAndRender()
 <template>
   <div>
     <div
-      v-if="tableOptions.search || tableOptions.dateSearch"
+      v-if="tableOptions.search || dateSearchConfigured"
       class="flex flex-col mb-4 space-y-4 lg:space-y-0 lg:flex-row lg:justify-between"
     >
       <div v-if="tableOptions.search" class="w-full max-w-lg lg:max-w-xs">
@@ -222,7 +218,7 @@ loadAndRender()
           </div>
         </div>
       </div>
-      <div v-if="tableOptions.dateSearch" class="w-full max-w-lg lg:max-w-xs">
+      <div v-if="dateSearchConfigured" class="w-full max-w-lg lg:max-w-xs">
         <label for="table-date-range" class="sr-only">Date Range</label>
         <div class="flex items-center gap-x-2">
           <div
@@ -248,7 +244,7 @@ loadAndRender()
               id="table-date-range"
               v-model="dateRange"
               position="bottom-end"
-              v-bind="{ ...dateSearchProps }"
+              v-bind="datePickerProps"
               @update:model-value="dateRangeChanged"
             />
           </div>

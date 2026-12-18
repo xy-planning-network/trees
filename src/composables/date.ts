@@ -6,8 +6,11 @@ export interface DateRange {
 }
 
 export interface DateRangeProps {
+  param: string
   actions?: DateRangeAction[]
   maxRange?: number
   maxValue?: Date | null
   minValue?: Date
 }
+
+export type DateSearchProp = string | DateRangeProps

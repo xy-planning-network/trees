@@ -32,13 +32,13 @@ const cardsProps = [
     type: "{ primary: string; secondary: string }",
   },
 ]
-const detailListCopy = `<DetailList url="things"></DetailList>`
+const detailListCopy = `<DetailList url="things" date-search="createdAt"></DetailList>`
 const detailListProps = [
   { name: "url", required: true, type: "string" },
   { name: "borderless", required: false, type: "boolean" },
   { name: "defaultSort", required: false, type: "string" },
   { name: "defaultSortDir", required: false, type: "SortDir" },
-  { name: "disableDate", required: false, type: "boolean" },
+  { name: "dateSearch", required: false, type: "DateSearchProp" },
   { name: "disableNavigation", required: false, type: "boolean" },
   { name: "perPage", required: false, type: "number" },
 ]
@@ -231,7 +231,7 @@ const dynamicTableBulkActions: TableBulkActions<Conifer> = {
 }
 
 const dynamicTableOptions: DynamicTableOptions = {
-  dateSearch: { actions: dateRangeActions },
+  dateSearch: { param: "createdAt", actions: dateRangeActions },
   refreshTrigger: 0,
   search: true,
   url: "https://my-json-server.typicode.com/xy-planning-network/trees/conifers",
@@ -282,6 +282,7 @@ const dynamictableProps = [
         <div class="mt-1">
           <DetailList
             url="https://my-json-server.typicode.com/xy-planning-network/trees/things"
+            date-search="createdAt"
           >
             <template #default="{ item }">
               <div class="block cursor-pointer hover:bg-gray-50">

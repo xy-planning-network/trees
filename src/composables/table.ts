@@ -4,10 +4,10 @@ import {
   VNodeChild,
   type ComputedRef,
 } from "vue"
-import { DateRangeProps } from "./date"
+import { DateSearchProp } from "./date"
 
 export interface DynamicTableOptions {
-  dateSearch?: boolean | DateRangeProps
+  dateSearch?: DateSearchProp
   defaultSort?: string
   defaultSortDirection?: string
   pageOptions?: { label: string; value: number }[]
