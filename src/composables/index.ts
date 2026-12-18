@@ -27,10 +27,14 @@ import type {
 } from "./table"
 
 import type { DetailListAPI, SortDir } from "./list"
+import type { DateRange, DateRangeProps, DateSearchProp } from "./date"
 
 export type {
   UseBaseAPIOptions,
   UseBaseAPI,
+  DateRange,
+  DateRangeProps,
+  DateSearchProp,
   DetailListAPI,
   DynamicTableOptions,
   DynamicTableAPI,

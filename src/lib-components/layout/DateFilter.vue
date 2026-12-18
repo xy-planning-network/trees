@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue"
-import { DateRange } from "@/composables/date"
+import type { DateRange, DateRangeProps } from "@/composables/date"
 import { SortDir } from "@/composables/list"
 import DateRangePicker from "../forms/DateRangePicker.vue"
 import Select from "@/lib-components/forms/Select.vue"
@@ -8,6 +8,7 @@ import Select from "@/lib-components/forms/Select.vue"
 const props = defineProps<{
   dateRange: DateRange
   sortDir: SortDir
+  dateSearchProps?: Omit<DateRangeProps, "param">
 }>()
 const dateRange = ref<DateRange>(props.dateRange)
 const sortDir = ref<SortDir>(props.sortDir)
@@ -45,6 +46,7 @@ const dateRangeChanged = (dateRange: DateRange | undefined) => {
     <div class="shrink-0 sm:min-w-[17rem]">
       <DateRangePicker
         v-model="dateRange"
+        v-bind="dateSearchProps"
         @update:model-value="dateRangeChanged"
       />
     </div>
