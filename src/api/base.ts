@@ -32,7 +32,8 @@ const apiDelayReqIntercept = (
 const apiAxiosInstance = axios.create({
   baseURL: "/api/v1",
   paramsSerializer: {
-    indexes: null, // array indexes format (null - no brackets, false (default) - empty brackets, true - brackets with indexes)
+    indexes: null, // arrays: tags=a&tags=b
+    dots: true, // nested objects: createdAt.minDate=1
   },
   responseType: "json",
   withCredentials: true,
