@@ -34,7 +34,7 @@ const features = computed(() => {
               <div class="-mt-6">
                 <div>
                   <span
-                    class="inline-flex items-center justify-center p-3 bg-blue-600 rounded-md shadow-lg"
+                    class="inline-flex items-center justify-center p-3 bg-xy-blue-600 rounded-md shadow-lg"
                   >
                     <component
                       :is="feature.icon"
@@ -57,7 +57,7 @@ const features = computed(() => {
         </div>
       </div>
 
-      <section class="mt-12 bg-blue-900 rounded-lg">
+      <section class="mt-12 bg-xy-blue-900 rounded-lg">
         <div class="max-w-7xl mx-auto md:grid md:grid-cols-2 md:px-6 lg:px-8">
           <div
             class="py-12 px-4 sm:px-6 md:flex md:flex-col md:py-16 md:pl-0 md:pr-10 md:border-r md:border-xy-blue-50/50 lg:pr-16"
@@ -104,7 +104,7 @@ const features = computed(() => {
             </blockquote>
           </div>
           <div
-            class="py-12 px-4 border-t-2 border-blue-900 sm:px-6 md:py-16 md:pr-0 md:pl-10 md:border-t-0 md:border-l lg:pl-16"
+            class="py-12 px-4 border-t-2 border-xy-blue-900 sm:px-6 md:py-16 md:pr-0 md:pl-10 md:border-t-0 md:border-l lg:pl-16"
           >
             <blockquote class="mt-6 md:grow md:flex md:flex-col">
               <div class="relative text-lg font-medium text-white md:grow">
