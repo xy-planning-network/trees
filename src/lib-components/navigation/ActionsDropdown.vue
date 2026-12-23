@@ -65,7 +65,7 @@ const { floatingStyles } = useFloating(triggerRef, wrapperRef, {
         label
           ? 'rounded-md px-4 py-2 border border-gray-200 shadow-sm text-gray-800'
           : 'w-8 h-8 rounded-full border border-transparent text-gray-700',
-        'inline-flex items-center justify-center text-sm font-medium hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
+        'inline-flex items-center justify-center text-sm font-medium hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-xy-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
       ]"
       :disabled="!hasActions"
     >
