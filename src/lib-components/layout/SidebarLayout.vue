@@ -191,7 +191,7 @@ const isActive = (url: string): boolean => {
     <div class="flex flex-col w-0 flex-1 overflow-hidden">
       <div class="relative z-10 shrink-0 flex h-16 bg-xy-blue shadow">
         <button
-          class="px-4 border-r border-gray-200 text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 lg:hidden"
+          class="px-4 border-r border-gray-200 text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-xy-blue-500 lg:hidden"
           @click="sidebarOpen = true"
         >
           <span class="sr-only">Open sidebar</span>
@@ -210,7 +210,7 @@ const isActive = (url: string): boolean => {
             <Menu as="div" class="ml-3 relative">
               <div>
                 <MenuButton
-                  class="max-w-xs flex items-center text-sm text-white rounded-full hover:bg-blue-900 hover:text-gray-50 focus:outline-none focus:ring focus:text-white"
+                  class="max-w-xs flex items-center text-sm text-white rounded-full hover:bg-xy-blue-700 hover:text-gray-50 focus:outline-none focus:ring focus:text-white"
                 >
                   <span class="sr-only">Open user menu</span>
                   <Cog6ToothIcon class="h-8 w-8" fill="currentColor" />

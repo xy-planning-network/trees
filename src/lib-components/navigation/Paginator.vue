@@ -75,7 +75,7 @@ const pageShortcuts = computed((): number[] => {
         class="-mt-px border-t-2 pt-4 px-4 inline-flex items-center text-sm leading-5 font-medium"
         :class="
           pagination.page === i
-            ? 'border-blue-500 text-blue-600 focus:outline-none focus:text-blue-800 focus:border-blue-700'
+            ? 'border-xy-blue text-xy-blue-600 focus:outline-none focus:text-xy-blue-800 focus:border-xy-blue-700'
             : 'border-transparent text-gray-700 hover:text-gray-900 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-400'
         "
         @click.prevent="changePage(i)"

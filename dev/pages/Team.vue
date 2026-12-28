@@ -71,7 +71,7 @@ const people = [
                 <div class="space-y-4">
                   <div class="text-lg leading-6 font-medium space-y-1">
                     <h3>{{ person.name }}</h3>
-                    <p class="text-blue-500">{{ person.role }}</p>
+                    <p class="text-xy-blue-600">{{ person.role }}</p>
                   </div>
                   <div class="text-lg">
                     <p class="text-gray-900">{{ person.bio }}</p>

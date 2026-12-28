@@ -24,7 +24,7 @@ const classes = (currentTab: string, pastFirstTab: boolean): string => {
       "px-12 py-2 font-semibold text-md leading-5 rounded-t-md focus:outline-none "
 
     if (activeTab.value === currentTab) {
-      c = c + "focus:bg-white text-gray-700 bg-white border-b-2 border-blue-500"
+      c = c + "focus:bg-white text-gray-700 bg-white border-b-2 border-xy-blue"
     } else {
       c =
         c +
@@ -39,7 +39,7 @@ const classes = (currentTab: string, pastFirstTab: boolean): string => {
   if (activeTab.value === currentTab) {
     c =
       c +
-      "border-blue-500 text-xy-blue focus:text-blue-800 focus:border-blue-700"
+      "border-xy-blue text-xy-blue focus:text-xy-blue-800 focus:border-xy-blue-700"
   } else {
     c =
       c +

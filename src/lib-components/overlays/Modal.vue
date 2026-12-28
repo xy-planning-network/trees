@@ -108,7 +108,7 @@ watch(open, (isOpen) => {
               >
                 <button
                   type="button"
-                  class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-xy-blue-500"
                   @click="open = false"
                 >
                   <span class="sr-only">Close</span>
